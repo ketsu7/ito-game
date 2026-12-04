@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>iTO</title>
-  <meta name="theme-color" content="#faf6ee">
+  <meta name="theme-color" content="#f6f4ef">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="ito風 1-100">
@@ -13,15 +13,21 @@
   <link rel="manifest" href="/ito-game/manifest.json?v=6">
   <style>
     :root {
-      --bg: #faf6ee;
-      --card: #ffffff;
-      --ink: #1e293b;
-      --muted: #64748b;
-      --border: #1e293b;
-      --red: #ef4444;
-      --blue: #3b82f6;
-      --yellow: #f59e0b;
-      --green: #10b981;
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #f7f6f2;
+      --ink: #1f242d;
+      --muted: #6e7681;
+      --line: rgba(31, 36, 45, 0.08);
+      --line-strong: rgba(31, 36, 45, 0.14);
+      --shadow-sm: 0 2px 8px rgba(31, 36, 45, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 36, 45, 0.06);
+      --shadow-card: 0 12px 28px rgba(31, 36, 45, 0.11), 0 2px 6px rgba(31, 36, 45, 0.05);
+
+      --red: #df5a4f;
+      --blue: #3b76c4;
+      --yellow: #d99b26;
+      --green: #2e9a6c;
     }
 
     * { box-sizing: border-box; }
@@ -29,12 +35,11 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
       background-color: var(--bg);
-      background-image: radial-gradient(#e5dec9 1px, transparent 1px);
-      background-size: 16px 16px;
       color: var(--ink);
       margin: 0;
-      padding: 12px 14px 36px;
+      padding: 14px 14px 40px;
       -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
     }
 
     .wrap {
@@ -42,193 +47,215 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .topbar {
-      background: var(--card);
-      border: 2.5px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 12px;
-      box-shadow: 0 4px 0 var(--border);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 11px 14px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      position: relative;
-      overflow: hidden;
+      gap: 8px;
     }
-    .topbar::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--red) 0% 25%, var(--yellow) 25% 50%, var(--green) 50% 75%, var(--blue) 75% 100%);
-    }
+
     .brand {
       display: flex;
       align-items: center;
-      gap: 7px;
-      font-size: 17px;
-      font-weight: 900;
+      gap: 9px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
       white-space: nowrap;
     }
+
     .brand-dots {
       display: inline-flex;
-      gap: 3px;
+      gap: 4px;
     }
+
     .brand-dots i {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      border: 1.5px solid var(--border);
       display: inline-block;
     }
 
     .card {
-      background: var(--card);
-      border: 2.5px solid var(--border);
-      border-radius: 16px;
-      padding: 13px;
-      box-shadow: 0 4px 0 var(--border);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-md);
     }
 
     .row { display: flex; gap: 8px; align-items: center; }
-    .col { display: flex; flex-direction: column; gap: 8px; }
+    .col { display: flex; flex-direction: column; gap: 10px; }
 
     .sec-label {
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--muted);
+      letter-spacing: 0.03em;
     }
 
     input {
       flex: 1;
       min-width: 0;
-      background: #f8fafc;
+      background: var(--surface-soft);
       color: var(--ink);
-      border: 2px solid var(--border);
+      border: 1px solid var(--line-strong);
       border-radius: 12px;
-      padding: 9px 12px;
+      padding: 10px 13px;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       outline: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
+
+    input::placeholder {
+      color: #9ca3af;
+      font-weight: 500;
+    }
+
     input:focus {
-      background: #fffbeb;
+      background: #ffffff;
       border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(59, 118, 196, 0.12);
     }
 
     button {
-      border: 2px solid var(--border);
+      border: none;
       border-radius: 12px;
-      padding: 9px 13px;
-      font-weight: 800;
+      padding: 10px 14px;
+      font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      box-shadow: 0 3px 0 var(--border);
       font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
     }
+
     button:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--border);
+      transform: scale(0.97);
     }
 
     .btn-primary {
-      background: var(--blue);
+      background: var(--ink);
       color: #ffffff;
       width: 100%;
-      padding: 11px;
-      font-size: 15px;
+      padding: 12px 14px;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(31, 36, 45, 0.16);
     }
+
     .btn-sub {
-      background: #f1f5f9;
+      background: #f0eee9;
       color: var(--ink);
     }
+
     .btn-draw {
-      background: #fef3c7;
-      color: #92400e;
-      padding: 6px 11px;
+      background: #f5efe0;
+      color: #8a5e10;
+      padding: 6px 12px;
       font-size: 12px;
+      border-radius: 999px;
     }
+
     .btn-send {
-      background: var(--yellow);
-      color: var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 10px 16px;
     }
+
     .btn-ok {
       background: var(--green);
       color: #ffffff;
       flex: 1;
-      padding: 12px;
+      padding: 13px;
       font-size: 15px;
+      box-shadow: 0 4px 12px rgba(46, 154, 108, 0.22);
     }
+
     .btn-ng {
       background: var(--red);
       color: #ffffff;
       flex: 1;
-      padding: 12px;
+      padding: 13px;
       font-size: 15px;
+      box-shadow: 0 4px 12px rgba(223, 90, 79, 0.22);
     }
 
     .room-toggle-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 800;
-      background: #f1f5f9;
+      font-weight: 700;
+      background: var(--surface-soft);
       color: var(--ink);
-      border: 1.5px solid var(--border);
-      box-shadow: 0 2px 0 var(--border);
+      border: 1px solid var(--line-strong);
     }
+
     .room-toggle-btn.is-active {
-      background: #dbeafe;
-      color: #1e40af;
+      background: #edf3fb;
+      color: var(--blue);
+      border-color: rgba(59, 118, 196, 0.25);
     }
 
     .badge {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 800;
-      background: #f1f5f9;
-      color: var(--ink);
-      border: 1.5px solid var(--border);
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--muted);
     }
+
     .count-pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 800;
-      background: #dbeafe;
-      color: #1e40af;
-      border: 1.5px solid var(--border);
+      font-weight: 700;
+      background: #edf3fb;
+      color: var(--blue);
     }
+
     .game-pill {
       display: inline-block;
-      padding: 2px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 800;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1.5px solid var(--border);
+      font-weight: 700;
+      background: #f5efe0;
+      color: #8a5e10;
     }
 
     /* 折りたたみ可能な設定パネル */
     .setup-panel {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
     .setup-panel.is-collapsed {
       display: none;
+    }
+
+    .room-id-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-soft);
+      padding: 10px 13px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
     }
 
     .member-list {
@@ -239,70 +266,63 @@
     }
     .member-chip {
       font-size: 12px;
-      font-weight: 800;
-      padding: 3px 9px;
+      font-weight: 700;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: #f8fafc;
-      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
       color: var(--ink);
     }
     .member-me {
-      background: #fef3c7;
-      color: #92400e;
+      background: #f5efe0;
+      color: #8a5e10;
     }
 
     .notice {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--muted);
     }
 
-    .theme-card {
-      background: #fffdf7;
-    }
     .theme-box {
-      font-size: 17px;
-      font-weight: 900;
-      line-height: 1.45;
-      padding: 12px;
-      background: #fef9c3;
-      border: 2px dashed #ca8a04;
-      border-radius: 12px;
-      color: #422006;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.5;
+      padding: 16px 14px;
+      background: #faf7ef;
+      border: 1px solid rgba(217, 155, 38, 0.22);
+      border-radius: 14px;
+      color: var(--ink);
       text-align: center;
     }
 
-    /* 3Dフリップカード */
+    /* 3Dフリップカード（主役） */
     .card-stage {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      padding: 10px 0 4px;
+      gap: 14px;
+      padding: 14px 0 8px;
     }
     .flip-card {
-      width: 148px;
-      height: 196px;
-      perspective: 900px;
+      width: 152px;
+      height: 204px;
+      perspective: 1000px;
       background: transparent;
-      border: none;
       padding: 0;
-      box-shadow: none;
       cursor: pointer;
     }
     .flip-card:active {
-      transform: scale(0.97);
-      box-shadow: none;
+      transform: scale(0.96);
     }
     .card-stage.is-multi .flip-card {
-      width: 128px;
-      height: 172px;
+      width: 130px;
+      height: 176px;
     }
     .flip-inner {
       position: relative;
       width: 100%;
       height: 100%;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
     }
     .flip-card.is-masked .flip-inner {
@@ -311,107 +331,112 @@
     .flip-face {
       position: absolute;
       inset: 0;
-      border-radius: 18px;
-      border: 3px solid var(--border);
-      box-shadow: 0 5px 0 var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 10px;
+      padding: 12px;
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
     }
-    .flip-face::after {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      pointer-events: none;
-    }
     .flip-front {
       background: #ffffff;
+      border: 1px solid rgba(31, 36, 45, 0.09);
+    }
+    .flip-front::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(31, 36, 45, 0.07);
+      border-radius: 13px;
+      pointer-events: none;
     }
     .flip-back {
       transform: rotateY(180deg);
-      background-color: #ef4444;
-      background-image:
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.16) 0, rgba(255,255,255,0.16) 8px, transparent 8px, transparent 16px),
-        repeating-linear-gradient(-45deg, rgba(255,255,255,0.16) 0, rgba(255,255,255,0.16) 8px, transparent 8px, transparent 16px);
+      background: linear-gradient(145deg, #df5a4f 0%, #c8453a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
     .flip-back::after {
-      border-color: rgba(255, 255, 255, 0.7);
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 13px;
+      pointer-events: none;
     }
     .corner-num {
       position: absolute;
-      font-size: 14px;
-      font-weight: 900;
+      font-size: 13px;
+      font-weight: 800;
       color: var(--red);
       line-height: 1;
+      font-variant-numeric: tabular-nums;
     }
-    .corner-tl { top: 12px; left: 13px; }
-    .corner-br { bottom: 12px; right: 13px; transform: rotate(180deg); }
+    .corner-tl { top: 15px; left: 16px; }
+    .corner-br { bottom: 15px; right: 16px; transform: rotate(180deg); }
     .num-val {
-      font-size: 56px;
-      font-weight: 900;
+      font-size: 58px;
+      font-weight: 800;
       color: var(--ink);
       line-height: 1;
-      letter-spacing: -2px;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
     }
     .card-stage.is-multi .num-val {
       font-size: 46px;
     }
     .card-sub-label {
-      margin-top: 8px;
+      margin-top: 10px;
       font-size: 11px;
-      font-weight: 800;
-      color: var(--muted);
+      font-weight: 600;
+      color: #9ca3af;
     }
     .mask-badge {
-      background: #ffffff;
-      color: var(--red);
-      border: 2px solid var(--border);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
       border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      box-shadow: 0 3px 0 var(--border);
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      backdrop-filter: blur(4px);
     }
 
     .result-banner {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      font-weight: 900;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 700;
       font-size: 13px;
       text-align: center;
       display: none;
     }
     .result-ok {
-      background: #d1fae5;
-      color: #065f46;
+      background: #e8f7f0;
+      color: #1c6b49;
     }
     .result-ng {
-      background: #fee2e2;
-      color: #991b1b;
+      background: #fdeceb;
+      color: #a6342a;
     }
 
     /* トースト通知 */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 20px;
+      bottom: 22px;
       transform: translate(-50%, 24px);
-      background: #1e293b;
+      background: rgba(31, 36, 45, 0.92);
       color: #ffffff;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 800;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(8px);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
@@ -433,10 +458,10 @@
     <div class="topbar">
       <div class="brand">
         <span class="brand-dots">
-          <i style="background:#ef4444;"></i>
-          <i style="background:#f59e0b;"></i>
-          <i style="background:#10b981;"></i>
-          <i style="background:#3b82f6;"></i>
+          <i style="background:#df5a4f;"></i>
+          <i style="background:#d99b26;"></i>
+          <i style="background:#2e9a6c;"></i>
+          <i style="background:#3b76c4;"></i>
         </span>
         <span>iTO</span>
       </div>
@@ -444,13 +469,13 @@
         <span id="memberCountBadge" class="count-pill">0人</span>
         <button id="toggleSetupBtn" type="button" class="room-toggle-btn">
           <span id="topRoomLabel">ルーム設定</span>
-          <span id="toggleArrow">▲</span>
+          <span id="toggleArrow" style="font-size:10px; opacity:0.6;">▲</span>
         </button>
       </div>
     </div>
 
     <div id="setupPanel" class="setup-panel">
-      <div class="card col" style="gap:9px;">
+      <div class="card col">
         <div class="row" style="justify-content: space-between;">
           <span class="sec-label">プレイヤー名</span>
           <span id="badge" class="badge">準備完了</span>
@@ -462,31 +487,31 @@
         <div id="memberList" class="member-list"></div>
       </div>
 
-      <div class="card col" style="gap:9px;">
+      <div class="card col">
         <div class="row" style="justify-content: space-between;">
           <span class="sec-label">ルーム管理</span>
-          <button id="closeSetupBtn" type="button" class="btn-sub" style="padding:4px 10px; font-size:11px; display:none;">閉じる</button>
+          <button id="closeSetupBtn" type="button" class="btn-sub" style="padding:4px 10px; font-size:11px; border-radius:999px; display:none;">閉じる</button>
         </div>
-        <button id="createRoomBtn" type="button" class="btn-primary">+ 新しいルームを作る（6桁ID発行）</button>
+        <button id="createRoomBtn" type="button" class="btn-primary">+ 新しいルームを作る</button>
         <form id="joinRoomForm" class="row">
           <input id="joinRoomInput" type="text" maxlength="12" placeholder="ルームIDを入力（例：K7M2P9）" />
           <button type="submit" class="btn-sub">入る</button>
         </form>
-        <div class="row" style="justify-content: space-between; background:#f8fafc; padding:8px 12px; border-radius:12px; border:1.5px solid #cbd5e1;">
+        <div class="room-id-box">
           <div>
-            <div style="font-size:11px; font-weight:700; color:var(--muted);">現在のルームID</div>
-            <div id="roomIdDisp" style="font-size:18px; font-weight:900; letter-spacing:2px;">------</div>
+            <div style="font-size:11px; font-weight:600; color:var(--muted);">現在のルームID</div>
+            <div id="roomIdDisp" style="font-size:18px; font-weight:800; letter-spacing:2px; font-variant-numeric:tabular-nums;">------</div>
           </div>
           <div class="row">
-            <button id="copyIdBtn" type="button" class="btn-sub" style="padding:7px 10px; font-size:12px;">IDコピー</button>
-            <button id="refreshBtn" type="button" class="btn-sub" style="padding:7px 10px; font-size:12px;">最新読込</button>
+            <button id="copyIdBtn" type="button" class="btn-sub" style="padding:7px 11px; font-size:12px;">IDコピー</button>
+            <button id="refreshBtn" type="button" class="btn-sub" style="padding:7px 11px; font-size:12px;">更新</button>
           </div>
         </div>
         <button id="copyInviteBtn" type="button" class="btn-sub" style="width:100%;">招待リンクをコピー（ワンタップ入室）</button>
       </div>
     </div>
 
-    <div class="card theme-card col">
+    <div class="card col">
       <div class="row" style="justify-content: space-between;">
         <div class="row" style="gap:6px;">
           <span class="sec-label">今回のテーマ</span>
@@ -509,18 +534,18 @@
           <span class="sec-label">あなたのカード</span>
           <span class="badge">1人 <strong id="handCountBadge">1</strong>枚</span>
         </div>
-        <button id="maskAllBtn" type="button" class="btn-sub" style="padding:5px 11px; font-size:12px;">すべて隠す</button>
+        <button id="maskAllBtn" type="button" class="btn-sub" style="padding:5px 12px; font-size:12px; border-radius:999px;">すべて隠す</button>
       </div>
 
       <div id="cardStage" class="card-stage"></div>
 
       <div id="resultBanner" class="result-banner"></div>
 
-      <div id="judgeRow" class="row" style="margin-top:10px;">
+      <div id="judgeRow" class="row" style="margin-top:12px;">
         <button id="successBtn" type="button" class="btn-ok">成功</button>
         <button id="failBtn" type="button" class="btn-ng">失敗</button>
       </div>
-      <button id="nextBtn" type="button" class="btn-primary" style="display:none; margin-top:10px;">次のゲームへ（お題も更新）</button>
+      <button id="nextBtn" type="button" class="btn-primary" style="display:none; margin-top:12px;">次のゲームへ（お題も更新）</button>
     </div>
   </div>
 
