@@ -8,9 +8,9 @@
   "theme_color": "#faf6ee",
   "icons": [
     {
-      "src": "/ito-game/icon.jpg?v=4",
+      "src": "/ito-game/icon192.png?v=4",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/png"
     },
   ]
 }
