@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="ito風 1-100">
-  <link rel="icon" href="/ito-game/icon192.png?v=4">
-  <link rel="apple-touch-icon" href="/ito-game/icon192.png?v=4">
-  <link rel="manifest" href="/ito-game/manifest.json?v=4">
+  <link rel="icon" href="/ito-game/icon192.png?v=6">
+  <link rel="apple-touch-icon" href="/ito-game/icon192.png?v=6">
+  <link rel="manifest" href="/ito-game/manifest.json?v=6">
   <style>
     :root {
       --bg: #faf6ee;
@@ -33,7 +33,7 @@
       background-size: 16px 16px;
       color: var(--ink);
       margin: 0;
-      padding: 14px;
+      padding: 12px 14px 36px;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -42,18 +42,19 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .topbar {
       background: var(--card);
       border: 2.5px solid var(--border);
       border-radius: 16px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       box-shadow: 0 4px 0 var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       position: relative;
       overflow: hidden;
     }
@@ -67,17 +68,18 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 18px;
+      gap: 7px;
+      font-size: 17px;
       font-weight: 900;
+      white-space: nowrap;
     }
     .brand-dots {
       display: inline-flex;
       gap: 3px;
     }
     .brand-dots i {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       border: 1.5px solid var(--border);
       display: inline-block;
@@ -87,7 +89,7 @@
       background: var(--card);
       border: 2.5px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
+      padding: 13px;
       box-shadow: 0 4px 0 var(--border);
     }
 
@@ -107,7 +109,7 @@
       color: var(--ink);
       border: 2px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       font-size: 14px;
       font-weight: 700;
       outline: none;
@@ -120,11 +122,12 @@
     button {
       border: 2px solid var(--border);
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 9px 13px;
       font-weight: 800;
       font-size: 14px;
       cursor: pointer;
       box-shadow: 0 3px 0 var(--border);
+      font-family: inherit;
     }
     button:active {
       transform: translateY(2px);
@@ -135,7 +138,7 @@
       background: var(--blue);
       color: #ffffff;
       width: 100%;
-      padding: 12px;
+      padding: 11px;
       font-size: 15px;
     }
     .btn-sub {
@@ -156,15 +159,33 @@
       background: var(--green);
       color: #ffffff;
       flex: 1;
-      padding: 13px;
+      padding: 12px;
       font-size: 15px;
     }
     .btn-ng {
       background: var(--red);
       color: #ffffff;
       flex: 1;
-      padding: 13px;
+      padding: 12px;
       font-size: 15px;
+    }
+
+    .room-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 2px 0 var(--border);
+    }
+    .room-toggle-btn.is-active {
+      background: #dbeafe;
+      color: #1e40af;
     }
 
     .badge {
@@ -181,9 +202,9 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       background: #dbeafe;
       color: #1e40af;
@@ -191,14 +212,25 @@
     }
     .game-pill {
       display: inline-block;
-      padding: 2px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       background: #fef3c7;
       color: #92400e;
       border: 1.5px solid var(--border);
     }
+
+    /* 折りたたみ可能な設定パネル */
+    .setup-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .setup-panel.is-collapsed {
+      display: none;
+    }
+
     .member-list {
       display: flex;
       flex-wrap: wrap;
@@ -208,7 +240,7 @@
     .member-chip {
       font-size: 12px;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: #f8fafc;
       border: 1.5px solid var(--border);
@@ -223,7 +255,6 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
-      min-height: 1.2em;
     }
 
     .theme-card {
@@ -241,32 +272,57 @@
       text-align: center;
     }
 
+    /* 3Dフリップカード */
     .card-stage {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
-      padding: 8px 0 4px;
+      padding: 10px 0 4px;
     }
-    .num-box {
-      width: 152px;
-      height: 204px;
+    .flip-card {
+      width: 148px;
+      height: 196px;
+      perspective: 900px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      box-shadow: none;
+      cursor: pointer;
+    }
+    .flip-card:active {
+      transform: scale(0.97);
+      box-shadow: none;
+    }
+    .card-stage.is-multi .flip-card {
+      width: 128px;
+      height: 172px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-masked .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
       border-radius: 18px;
       border: 3px solid var(--border);
-      background: #ffffff;
-      box-shadow: 0 6px 0 var(--border);
-      position: relative;
+      box-shadow: 0 5px 0 var(--border);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 10px;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
     }
-    .card-stage.is-multi .num-box {
-      width: 132px;
-      height: 180px;
-    }
-    .num-box::after {
+    .flip-face::after {
       content: "";
       position: absolute;
       inset: 6px;
@@ -274,13 +330,17 @@
       border-radius: 12px;
       pointer-events: none;
     }
-    .num-box.is-masked {
+    .flip-front {
+      background: #ffffff;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
       background-color: #ef4444;
       background-image:
         repeating-linear-gradient(45deg, rgba(255,255,255,0.16) 0, rgba(255,255,255,0.16) 8px, transparent 8px, transparent 16px),
         repeating-linear-gradient(-45deg, rgba(255,255,255,0.16) 0, rgba(255,255,255,0.16) 8px, transparent 8px, transparent 16px);
     }
-    .num-box.is-masked::after {
+    .flip-back::after {
       border-color: rgba(255, 255, 255, 0.7);
     }
     .corner-num {
@@ -293,14 +353,14 @@
     .corner-tl { top: 12px; left: 13px; }
     .corner-br { bottom: 12px; right: 13px; transform: rotate(180deg); }
     .num-val {
-      font-size: 58px;
+      font-size: 56px;
       font-weight: 900;
       color: var(--ink);
       line-height: 1;
       letter-spacing: -2px;
     }
     .card-stage.is-multi .num-val {
-      font-size: 48px;
+      font-size: 46px;
     }
     .card-sub-label {
       margin-top: 8px;
@@ -314,19 +374,19 @@
       border: 2px solid var(--border);
       border-radius: 999px;
       padding: 5px 12px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
       letter-spacing: 2px;
       box-shadow: 0 3px 0 var(--border);
     }
 
     .result-banner {
-      margin-top: 12px;
-      padding: 11px 12px;
+      margin-top: 10px;
+      padding: 10px 12px;
       border-radius: 12px;
       border: 2px solid var(--border);
       font-weight: 900;
-      font-size: 14px;
+      font-size: 13px;
       text-align: center;
       display: none;
     }
@@ -337,6 +397,34 @@
     .result-ng {
       background: #fee2e2;
       color: #991b1b;
+    }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 24px);
+      background: #1e293b;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 999;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
   </style>
 </head>
@@ -350,55 +438,60 @@
           <i style="background:#10b981;"></i>
           <i style="background:#3b82f6;"></i>
         </span>
-        <span>ito風 1-100</span>
+        <span>iTO</span>
       </div>
-      <div class="row">
-        <span id="memberCountBadge" class="count-pill">参加者 0人</span>
-        <span id="badge" class="badge">準備完了</span>
+      <div class="row" style="gap:6px;">
+        <span id="memberCountBadge" class="count-pill">0人</span>
+        <button id="toggleSetupBtn" type="button" class="room-toggle-btn">
+          <span id="topRoomLabel">ルーム設定</span>
+          <span id="toggleArrow">▲</span>
+        </button>
       </div>
     </div>
 
-    <div class="card col" style="gap:10px;">
-      <div class="row" style="justify-content: space-between;">
-        <span class="sec-label">プレイヤー名</span>
-        <div class="row" style="gap:6px;">
-          <span class="badge">1人 <strong id="handCountBadge">1</strong>枚</span>
-          <span class="game-pill">第 <strong id="gameCount">1</strong> ゲーム</span>
+    <div id="setupPanel" class="setup-panel">
+      <div class="card col" style="gap:9px;">
+        <div class="row" style="justify-content: space-between;">
+          <span class="sec-label">プレイヤー名</span>
+          <span id="badge" class="badge">準備完了</span>
         </div>
+        <form id="nicknameForm" class="row">
+          <input id="nicknameInput" type="text" maxlength="20" placeholder="ニックネームを入力（例：たくみ）" />
+          <button type="submit" class="btn-sub">確定</button>
+        </form>
+        <div id="memberList" class="member-list"></div>
       </div>
-      <form id="nicknameForm" class="row">
-        <input id="nicknameInput" type="text" maxlength="20" placeholder="ニックネームを入力（例：たくみ）" />
-        <button type="submit" class="btn-sub">確定</button>
-      </form>
-      <div id="memberList" class="member-list"></div>
-    </div>
 
-    <div class="card col" style="gap:10px;">
-      <div class="row" style="justify-content: space-between;">
-        <span class="sec-label">ルーム管理</span>
-      </div>
-      <button id="createRoomBtn" type="button" class="btn-primary">+ 新しいルームを作る（6桁ID発行）</button>
-      <form id="joinRoomForm" class="row">
-        <input id="joinRoomInput" type="text" maxlength="12" placeholder="ルームIDを入力（例：K7M2P9）" />
-        <button type="submit" class="btn-sub">入る</button>
-      </form>
-      <div class="row" style="justify-content: space-between; background:#f8fafc; padding:8px 12px; border-radius:12px; border:1.5px solid #cbd5e1;">
-        <div>
-          <div style="font-size:11px; font-weight:700; color:var(--muted);">現在のルームID</div>
-          <div id="roomIdDisp" style="font-size:19px; font-weight:900; letter-spacing:2px;">------</div>
+      <div class="card col" style="gap:9px;">
+        <div class="row" style="justify-content: space-between;">
+          <span class="sec-label">ルーム管理</span>
+          <button id="closeSetupBtn" type="button" class="btn-sub" style="padding:4px 10px; font-size:11px; display:none;">閉じる</button>
         </div>
-        <div class="row">
-          <button id="copyIdBtn" type="button" class="btn-sub" style="padding:8px 10px; font-size:12px;">IDコピー</button>
-          <button id="refreshBtn" type="button" class="btn-sub" style="padding:8px 10px; font-size:12px;">最新読込</button>
+        <button id="createRoomBtn" type="button" class="btn-primary">+ 新しいルームを作る（6桁ID発行）</button>
+        <form id="joinRoomForm" class="row">
+          <input id="joinRoomInput" type="text" maxlength="12" placeholder="ルームIDを入力（例：K7M2P9）" />
+          <button type="submit" class="btn-sub">入る</button>
+        </form>
+        <div class="row" style="justify-content: space-between; background:#f8fafc; padding:8px 12px; border-radius:12px; border:1.5px solid #cbd5e1;">
+          <div>
+            <div style="font-size:11px; font-weight:700; color:var(--muted);">現在のルームID</div>
+            <div id="roomIdDisp" style="font-size:18px; font-weight:900; letter-spacing:2px;">------</div>
+          </div>
+          <div class="row">
+            <button id="copyIdBtn" type="button" class="btn-sub" style="padding:7px 10px; font-size:12px;">IDコピー</button>
+            <button id="refreshBtn" type="button" class="btn-sub" style="padding:7px 10px; font-size:12px;">最新読込</button>
+          </div>
         </div>
+        <button id="copyInviteBtn" type="button" class="btn-sub" style="width:100%;">招待リンクをコピー（ワンタップ入室）</button>
       </div>
-      <button id="copyInviteBtn" type="button" class="btn-sub" style="width:100%;">招待案内文をコピー</button>
-      <div id="statusMsg" class="notice"></div>
     </div>
 
     <div class="card theme-card col">
       <div class="row" style="justify-content: space-between;">
-        <span class="sec-label">今回のテーマ</span>
+        <div class="row" style="gap:6px;">
+          <span class="sec-label">今回のテーマ</span>
+          <span class="game-pill">第 <strong id="gameCount">1</strong> ゲーム</span>
+        </div>
         <button id="drawThemeBtn" type="button" class="btn-draw">お題を引く</button>
       </div>
       <div id="themeDisp" class="theme-box">
@@ -412,26 +505,32 @@
 
     <div class="card">
       <div class="row" style="justify-content: space-between;">
-        <span class="sec-label">あなたのナンバーカード</span>
-        <button id="maskAllBtn" type="button" class="btn-sub" style="padding:6px 11px; font-size:12px;">すべて隠す</button>
+        <div class="row" style="gap:6px;">
+          <span class="sec-label">あなたのカード</span>
+          <span class="badge">1人 <strong id="handCountBadge">1</strong>枚</span>
+        </div>
+        <button id="maskAllBtn" type="button" class="btn-sub" style="padding:5px 11px; font-size:12px;">すべて隠す</button>
       </div>
 
       <div id="cardStage" class="card-stage"></div>
 
       <div id="resultBanner" class="result-banner"></div>
 
-      <div id="judgeRow" class="row" style="margin-top:12px;">
+      <div id="judgeRow" class="row" style="margin-top:10px;">
         <button id="successBtn" type="button" class="btn-ok">成功</button>
         <button id="failBtn" type="button" class="btn-ng">失敗</button>
       </div>
-      <button id="nextBtn" type="button" class="btn-primary" style="display:none; margin-top:12px;">次のゲームへ（お題も更新）</button>
+      <button id="nextBtn" type="button" class="btn-primary" style="display:none; margin-top:10px;">次のゲームへ（お題も更新）</button>
     </div>
   </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     var GAS_URL = 'https://script.google.com/macros/s/AKfycbzZbmworRZD6ZO4Agg3I5KljhzFOiRqUmN36ahZ2P9lpOY9V-7lXGC5qBNJKiJ9l9Qy/exec';
     var SHARE_URL = 'https://ketsu7.github.io/ito-game/';
     var CHARS = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+    var NICK_STORAGE_KEY = 'ito_game_nickname';
 
     var THEMES = [
       'スーパー銭湯のあとに飲みたいもの',
@@ -498,12 +597,27 @@
           masked: false
         });
       }
+      cards.sort(function (a, b) { return a.value - b.value; });
       return cards;
+    }
+
+    function loadSavedNickname() {
+      try {
+        return localStorage.getItem(NICK_STORAGE_KEY) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function saveNickname(nick) {
+      try {
+        if (nick) localStorage.setItem(NICK_STORAGE_KEY, nick);
+      } catch (e) {}
     }
 
     var state = {
       roomId: '',
-      nickname: '',
+      nickname: loadSavedNickname(),
       members: [],
       serverMemberCount: null,
       theme: THEMES[0],
@@ -512,18 +626,61 @@
       cardsPerPlayer: 1,
       cards: dealHand(1),
       finished: false,
-      lastResult: null
+      lastResult: null,
+      setupOpen: true
     };
 
     var syncTimer = null;
+    var toastTimer = null;
     var isSyncing = false;
     var reqSeq = 0;
 
+    function showToast(text) {
+      if (!text) return;
+      var el = document.getElementById('toast');
+      el.textContent = text;
+      el.classList.add('is-show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.classList.remove('is-show');
+      }, 2400);
+    }
+
     function setStatus(text, badgeText) {
-      var s = document.getElementById('statusMsg');
-      if (s) s.textContent = text || '';
+      if (text) showToast(text);
       var b = document.getElementById('badge');
       if (b && badgeText) b.textContent = badgeText;
+    }
+
+    function setSetupOpen(isOpen) {
+      state.setupOpen = !!isOpen;
+      renderSetupPanel();
+    }
+
+    function renderSetupPanel() {
+      var panel = document.getElementById('setupPanel');
+      var arrow = document.getElementById('toggleArrow');
+      var topLabel = document.getElementById('topRoomLabel');
+      var toggleBtn = document.getElementById('toggleSetupBtn');
+      var closeBtn = document.getElementById('closeSetupBtn');
+
+      if (state.setupOpen) {
+        panel.classList.remove('is-collapsed');
+        arrow.textContent = '▲';
+      } else {
+        panel.classList.add('is-collapsed');
+        arrow.textContent = '▼';
+      }
+
+      if (state.roomId) {
+        topLabel.textContent = 'ID: ' + state.roomId;
+        toggleBtn.classList.add('is-active');
+        closeBtn.style.display = 'inline-block';
+      } else {
+        topLabel.textContent = 'ルーム設定';
+        toggleBtn.classList.remove('is-active');
+        closeBtn.style.display = 'none';
+      }
     }
 
     function genId() {
@@ -579,7 +736,7 @@
 
     function renderMembers() {
       var count = getMemberCount();
-      document.getElementById('memberCountBadge').textContent = '参加者 ' + count + '人';
+      document.getElementById('memberCountBadge').textContent = count + '人';
 
       var box = document.getElementById('memberList');
       box.innerHTML = '';
@@ -622,39 +779,51 @@
 
           var btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'num-box' + (item.masked ? ' is-masked' : '');
+          btn.className = 'flip-card' + (item.masked ? ' is-masked' : '');
 
-          if (item.masked) {
-            var badge = document.createElement('span');
-            badge.className = 'mask-badge';
-            badge.textContent = 'SECRET';
-            btn.appendChild(badge);
-          } else {
-            var tl = document.createElement('span');
-            tl.className = 'corner-num corner-tl';
-            tl.textContent = String(num);
+          var inner = document.createElement('div');
+          inner.className = 'flip-inner';
 
-            var val = document.createElement('span');
-            val.className = 'num-val';
-            val.textContent = String(num);
+          var front = document.createElement('div');
+          front.className = 'flip-face flip-front';
 
-            var sub = document.createElement('span');
-            sub.className = 'card-sub-label';
-            sub.textContent = state.cards.length > 1 ? 'カード' + (idx + 1) + '・タップで隠す' : 'タップで裏返す';
+          var tl = document.createElement('span');
+          tl.className = 'corner-num corner-tl';
+          tl.textContent = String(num);
 
-            var br = document.createElement('span');
-            br.className = 'corner-num corner-br';
-            br.textContent = String(num);
+          var val = document.createElement('span');
+          val.className = 'num-val';
+          val.textContent = String(num);
 
-            btn.appendChild(tl);
-            btn.appendChild(val);
-            btn.appendChild(sub);
-            btn.appendChild(br);
-          }
+          var sub = document.createElement('span');
+          sub.className = 'card-sub-label';
+          sub.textContent = state.cards.length > 1 ? 'カード' + (idx + 1) + '・タップで隠す' : 'タップで裏返す';
+
+          var br = document.createElement('span');
+          br.className = 'corner-num corner-br';
+          br.textContent = String(num);
+
+          front.appendChild(tl);
+          front.appendChild(val);
+          front.appendChild(sub);
+          front.appendChild(br);
+
+          var back = document.createElement('div');
+          back.className = 'flip-face flip-back';
+          var badge = document.createElement('span');
+          badge.className = 'mask-badge';
+          badge.textContent = 'SECRET';
+          back.appendChild(badge);
+
+          inner.appendChild(front);
+          inner.appendChild(back);
+          btn.appendChild(inner);
 
           btn.addEventListener('click', function () {
             state.cards[idx].masked = !state.cards[idx].masked;
-            renderCards();
+            btn.classList.toggle('is-masked', state.cards[idx].masked);
+            var nowAllMasked = state.cards.every(function (c) { return !!c.masked; });
+            document.getElementById('maskAllBtn').textContent = nowAllMasked ? 'すべて見る' : 'すべて隠す';
           });
 
           stage.appendChild(btn);
@@ -668,6 +837,7 @@
       document.getElementById('roomIdDisp').textContent = state.roomId || '------';
       document.getElementById('themeDisp').textContent = state.theme;
 
+      renderSetupPanel();
       renderCards();
       renderMembers();
 
@@ -686,18 +856,27 @@
         banner.style.display = 'block';
         banner.className = 'result-banner ' + (isOk ? 'result-ok' : 'result-ng');
         banner.textContent = isOk
-          ? '第' + state.gameCount + 'ゲーム：成功！次は ' + (state.cardsPerPlayer + 1) + ' 枚になります（あなたの数字: ' + numListText + '）'
-          : '第' + state.gameCount + 'ゲーム：失敗…次は 1 枚に戻ります（あなたの数字: ' + numListText + '）';
+          ? '第' + state.gameCount + 'ゲーム：成功！次は ' + Math.min(5, state.cardsPerPlayer + 1) + ' 枚になります（数字: ' + numListText + '）'
+          : '第' + state.gameCount + 'ゲーム：失敗…次は 1 枚に戻ります（数字: ' + numListText + '）';
         judgeRow.style.display = 'none';
         nextBtn.style.display = 'block';
       }
     }
 
-    function applyRoomPayload(data) {
+    function applyRoomPayload(data, isAutoSync) {
       if (!data || typeof data !== 'object' || data.ok === false) return false;
+
+      var prevGameCount = state.gameCount;
+      var gameAdvanced = false;
+
       if (data.game_count !== undefined && data.game_count !== null) {
         var c = Number(data.game_count);
-        if (!isNaN(c) && c >= 1) state.gameCount = c;
+        if (!isNaN(c) && c >= 1) {
+          if (isAutoSync && c > prevGameCount) {
+            gameAdvanced = true;
+          }
+          state.gameCount = c;
+        }
       }
       if (data.theme && String(data.theme).trim() !== '') {
         state.theme = String(data.theme).trim();
@@ -713,6 +892,19 @@
         state.serverMemberCount = state.members.length;
       }
       mergeLocalMember();
+
+      if (gameAdvanced) {
+        if (state.finished && state.lastResult === 'success') {
+          state.cardsPerPlayer = Math.min(5, state.cardsPerPlayer + 1);
+        } else if (state.finished && state.lastResult === 'fail') {
+          state.cardsPerPlayer = 1;
+        }
+        state.finished = false;
+        state.lastResult = null;
+        state.cards = dealHand(state.cardsPerPlayer);
+        showToast('第' + state.gameCount + 'ゲーム開始！新しいカードを配りました');
+      }
+
       return true;
     }
 
@@ -761,7 +953,7 @@
         var targetRoom = state.roomId;
         callGasGet(targetRoom)
           .then(function (data) {
-            if (state.roomId === targetRoom && applyRoomPayload(data)) {
+            if (state.roomId === targetRoom && applyRoomPayload(data, true)) {
               render();
             }
           })
@@ -773,12 +965,15 @@
     function enterRoom(id, isCreateMode, keepNumber) {
       var clean = String(id || '').trim().toUpperCase();
       if (!clean) {
-        setStatus('ルームIDを入力してください。');
+        setStatus('ルームIDを入力してください');
         return;
       }
       if (!state.nickname) {
         var typedNick = document.getElementById('nicknameInput').value.trim();
-        if (typedNick) state.nickname = typedNick;
+        if (typedNick) {
+          state.nickname = typedNick;
+          saveNickname(typedNick);
+        }
       }
 
       var mySeq = ++reqSeq;
@@ -808,17 +1003,18 @@
         })
           .then(function (postRes) {
             if (mySeq !== reqSeq) return;
-            if (applyRoomPayload(postRes)) {
+            if (applyRoomPayload(postRes, false)) {
+              if (state.nickname) state.setupOpen = false;
               render();
-              setStatus('ルーム「' + clean + '」を作成しました。', '同期済み');
+              setStatus('ルーム「' + clean + '」を作成しました', '同期済み');
             } else {
-              setStatus('ルーム「' + clean + '」に接続しました。', '確認中');
+              setStatus('ルーム「' + clean + '」に接続しました', '確認中');
             }
           })
           .catch(function () {
             if (mySeq !== reqSeq) return;
             render();
-            setStatus('通信に失敗しました。時間をおいて再度お試しください。', 'エラー');
+            setStatus('通信に失敗しました', 'エラー');
           });
         return;
       }
@@ -827,7 +1023,7 @@
         .then(function (data) {
           if (mySeq !== reqSeq) return null;
           var serverHasTheme = data && data.theme && String(data.theme).trim() !== '';
-          if (applyRoomPayload(data)) {
+          if (applyRoomPayload(data, false)) {
             render();
           }
           return callGasPost({
@@ -839,15 +1035,16 @@
         })
         .then(function (postRes) {
           if (mySeq !== reqSeq || !postRes) return;
-          if (applyRoomPayload(postRes)) {
+          if (applyRoomPayload(postRes, false)) {
+            if (state.nickname) state.setupOpen = false;
             render();
           }
-          setStatus('ルーム「' + clean + '」に入室しました。', '同期済み');
+          setStatus('ルーム「' + clean + '」に入室しました', '同期済み');
         })
         .catch(function () {
           if (mySeq !== reqSeq) return;
           render();
-          setStatus('通信に失敗しました。時間をおいて再度お試しください。', 'エラー');
+          setStatus('通信に失敗しました', 'エラー');
         });
     }
 
@@ -858,7 +1055,7 @@
       render();
 
       if (!state.roomId) {
-        setStatus((label || 'テーマ') + 'を設定しました。');
+        setStatus((label || 'テーマ') + 'を設定しました');
         return;
       }
 
@@ -872,13 +1069,13 @@
       })
         .then(function (res) {
           if (mySeq !== reqSeq) return;
-          if (applyRoomPayload(res)) render();
-          setStatus('テーマを共有しました。', '同期済み');
+          if (applyRoomPayload(res, false)) render();
+          setStatus('テーマを共有しました', '同期済み');
         })
         .catch(function () {
           if (mySeq !== reqSeq) return;
           render();
-          setStatus('テーマの共有に失敗しました。', 'エラー');
+          setStatus('テーマの共有に失敗しました', 'エラー');
         });
     }
 
@@ -886,26 +1083,35 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(str)
           .then(function () { setStatus(okMsg); })
-          .catch(function () { setStatus('コピーできませんでした。'); });
+          .catch(function () { setStatus('コピーできませんでした'); });
       } else {
-        setStatus('コピーできませんでした。');
+        setStatus('コピーできませんでした');
       }
     }
+
+    document.getElementById('toggleSetupBtn').addEventListener('click', function () {
+      setSetupOpen(!state.setupOpen);
+    });
+
+    document.getElementById('closeSetupBtn').addEventListener('click', function () {
+      setSetupOpen(false);
+    });
 
     document.getElementById('nicknameForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var inp = document.getElementById('nicknameInput');
       var nick = inp.value.trim();
       if (!nick) {
-        setStatus('ニックネームを入力してください。');
+        setStatus('ニックネームを入力してください');
         return;
       }
       state.nickname = nick;
+      saveNickname(nick);
       mergeLocalMember();
       render();
 
       if (!state.roomId) {
-        setStatus('ニックネームを「' + nick + '」に設定しました。');
+        setStatus('ニックネームを「' + nick + '」に設定しました');
         return;
       }
 
@@ -919,13 +1125,16 @@
       })
         .then(function (res) {
           if (mySeq !== reqSeq) return;
-          if (applyRoomPayload(res)) render();
-          setStatus('ニックネーム「' + nick + '」を反映しました。', '同期済み');
+          if (applyRoomPayload(res, false)) {
+            state.setupOpen = false;
+            render();
+          }
+          setStatus('ニックネーム「' + nick + '」を反映しました', '同期済み');
         })
         .catch(function () {
           if (mySeq !== reqSeq) return;
           render();
-          setStatus('ニックネームの反映に失敗しました。', 'エラー');
+          setStatus('ニックネームの反映に失敗しました', 'エラー');
         });
     });
 
@@ -943,7 +1152,7 @@
 
     document.getElementById('refreshBtn').addEventListener('click', function () {
       if (!state.roomId) {
-        setStatus('先にルームを作成または入室してください。');
+        setStatus('先にルームを作成または入室してください');
         return;
       }
       enterRoom(state.roomId, false, true);
@@ -974,14 +1183,14 @@
       state.finished = true;
       state.lastResult = 'success';
       render();
-      setStatus('成功！「次のゲームへ」を押すとカードが ' + (state.cardsPerPlayer + 1) + ' 枚になります。');
+      setStatus('成功！次は ' + Math.min(5, state.cardsPerPlayer + 1) + ' 枚になります');
     });
 
     document.getElementById('failBtn').addEventListener('click', function () {
       state.finished = true;
       state.lastResult = 'fail';
       render();
-      setStatus('「次のゲームへ」を押すと次のゲームに進みます。');
+      setStatus('失敗…次は 1 枚に戻ります');
     });
 
     document.getElementById('nextBtn').addEventListener('click', function () {
@@ -999,7 +1208,7 @@
 
       if (state.roomId) {
         var mySeq = ++reqSeq;
-        setStatus('次のゲーム情報を同期中...', '通信中');
+        setStatus('次のゲームを同期中...', '通信中');
         callGasPost({
           room_id: state.roomId,
           theme: state.theme,
@@ -1008,37 +1217,52 @@
         })
           .then(function (res) {
             if (mySeq !== reqSeq) return;
-            if (applyRoomPayload(res)) render();
-            setStatus('第' + state.gameCount + 'ゲーム（1人 ' + state.cardsPerPlayer + ' 枚）を開始しました。', '同期済み');
+            if (applyRoomPayload(res, false)) render();
+            setStatus('第' + state.gameCount + 'ゲーム（1人 ' + state.cardsPerPlayer + ' 枚）開始', '同期済み');
           })
           .catch(function () {
             if (mySeq !== reqSeq) return;
             render();
-            setStatus('同期に失敗しました。', 'エラー');
+            setStatus('同期に失敗しました', 'エラー');
           });
       } else {
-        setStatus('第' + state.gameCount + 'ゲーム（1人 ' + state.cardsPerPlayer + ' 枚）へ進みました。');
+        setStatus('第' + state.gameCount + 'ゲーム（1人 ' + state.cardsPerPlayer + ' 枚）へ進みました');
       }
     });
 
     document.getElementById('copyIdBtn').addEventListener('click', function () {
       if (!state.roomId) {
-        setStatus('コピーするルームIDがありません。');
+        setStatus('コピーするルームIDがありません');
         return;
       }
-      copyText(state.roomId, 'ルームID「' + state.roomId + '」をコピーしました。');
+      copyText(state.roomId, 'ルームID「' + state.roomId + '」をコピーしました');
     });
 
     document.getElementById('copyInviteBtn').addEventListener('click', function () {
       if (!state.roomId) {
-        setStatus('先にルームを作成してください。');
+        setStatus('先にルームを作成してください');
         return;
       }
-      var msg = 'ito風ゲームに参加しよう！\nURL: ' + SHARE_URL + '\nルームID: ' + state.roomId + '\nURLを開いてルームIDを入力して「入る」を押してね';
-      copyText(msg, 'URLとルームID入りの招待案内文をコピーしました。');
+      var inviteUrl = SHARE_URL + '?room=' + encodeURIComponent(state.roomId);
+      var msg = 'iTOで遊ぼう！\n下のリンクをタップすると自動で入室できます\n' + inviteUrl + '\n（ルームID: ' + state.roomId + '）';
+      copyText(msg, 'ワンタップ招待リンクをコピーしました');
     });
 
+    // 初期表示：保存済みニックネーム復元 & URLパラメータ(?room=)自動入室
+    if (state.nickname) {
+      document.getElementById('nicknameInput').value = state.nickname;
+    }
     render();
+
+    (function checkUrlRoom() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var roomParam = params.get('room');
+        if (roomParam && roomParam.trim()) {
+          enterRoom(roomParam.trim(), false, false);
+        }
+      } catch (e) {}
+    })();
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/ito-game/sw.js').catch(function () {});
