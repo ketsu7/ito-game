@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="ito風 1-100">
-  <link rel="icon" href="/ito-game/icon192.jpg?v=4">
-  <link rel="apple-touch-icon" href="/ito-game/icon192.jpg?v=4">
+  <link rel="icon" href="/ito-game/icon192.png?v=4">
+  <link rel="apple-touch-icon" href="/ito-game/icon192.png?v=4">
   <link rel="manifest" href="/ito-game/manifest.json?v=4">
   <style>
     :root {
@@ -1039,8 +1039,9 @@
     });
 
     render();
+
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
+      navigator.serviceWorker.register('/ito-game/sw.js').catch(function () {});
     }
   </script>
 </body>
